@@ -12,10 +12,10 @@ export default function About() {
       </div>
       <div className="w-full max-w-[62ch] mx-auto text-left text-textsecondary text-base md:text-lg leading-relaxed space-y-6">
         <p>
-          I’m in my final year of Software Engineering at Edinburgh Napier. I’ve worked on everything from an Android app that leaves calorie counts out on purpose to a prototype for finding engineering documents. Those projects were very different, but both made me ask what someone is trying to do and what’s making it harder than it needs to be.
+          I tend to turn small inconveniences into side projects. I like figuring out what makes something awkward to use and trying a different approach. That’s what draws me to front-end development and UI/UX design.
         </p>
         <p>
-          I tutor maths alongside uni, so I spend a lot of time finding the step where someone got stuck. That’s a useful habit when I’m looking at software, too.
+          Outside uni, I tutor maths. In my free time, I’m usually reading or ice skating, and I dabble in games and writing too.
         </p>
       </div>
       </div>
