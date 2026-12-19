@@ -25,10 +25,11 @@ function ProjectCard({ project }: { project: Project }) {
 
       <div className="min-w-0 space-y-5">
       {/* Description */}
-      {project.description.map((paragraph) => (
-        <p key={paragraph} className="font-body text-textsecondary text-base md:text-lg leading-relaxed max-w-[62ch]">
-          {paragraph}
-        </p>
+      {project.reflections.map(({ label, text }) => (
+        <div key={label || text} className="max-w-[62ch]">
+          {label && <h4 className="font-display font-semibold text-textprimary mb-1">{label}</h4>}
+          <p className="font-body text-textsecondary text-base md:text-lg leading-relaxed">{text}</p>
+        </div>
       ))}
 
       {/* Tags */}

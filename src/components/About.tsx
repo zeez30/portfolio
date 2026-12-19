@@ -12,13 +12,10 @@ export default function About() {
       </div>
       <div className="w-full max-w-[62ch] mx-auto text-left text-textsecondary text-base md:text-lg leading-relaxed space-y-6">
         <p>
-          I’m a final-year MEng Software Engineering student at Edinburgh Napier University.
-          I enjoy building software that feels considered, both in how it works and how people interact with it.
+          I’m in my final year of Software Engineering at Edinburgh Napier. I’ve worked on everything from an Android app that leaves calorie counts out on purpose to a prototype for finding engineering documents. Those projects were very different, but both made me ask what someone is trying to do and what’s making it harder than it needs to be.
         </p>
         <p>
-          My work spans web, mobile and full-stack development, from native Android applications to
-          interactive web projects and internal engineering tools. I’m particularly interested in the
-          point where technical problem-solving and thoughtful design come together.
+          I tutor maths alongside uni, so I spend a lot of time finding the step where someone got stuck. That’s a useful habit when I’m looking at software, too.
         </p>
       </div>
       </div>

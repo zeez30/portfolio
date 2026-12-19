@@ -24,7 +24,7 @@ export default function Hero() {
 
           {/* Descriptor */}
           <p className="fade-up fade-up-delay-2 font-body text-textsecondary text-xl md:text-2xl leading-relaxed max-w-2xl mx-auto mb-10">
-            Final-year MEng Software Engineering student at Edinburgh Napier University.
+            MEng Software Engineering student at Edinburgh Napier University.
           </p>
 
           {/* CTAs */}

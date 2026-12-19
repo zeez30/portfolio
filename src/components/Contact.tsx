@@ -4,16 +4,15 @@ export default function Contact() {
       <div className="section-space border-t border-border flex flex-col gap-10">
         <div className="min-w-0 text-center">
           <span className="section-label">
-            04 / Contact
+            05 / Contact
           </span>
           <h2 className="section-heading">
-            Let's work together
+            Say hello
           </h2>
         </div>
         <div className="min-w-0 w-full max-w-[62ch] mx-auto text-left text-base md:text-lg">
           <p className="font-body text-textsecondary text-base md:text-lg leading-relaxed max-w-[62ch] mb-8">
-            I’m currently looking for graduate software engineering roles starting in 2027.
-            If you’re working on something interesting or would like to get in touch, I’d be happy to hear from you.
+            I’m interested in digital consulting and project delivery, especially work that starts with figuring out what people need and helps a team turn it into something useful.
           </p>
 
           <a

@@ -5,9 +5,10 @@ export default function Footer() {
         <span className="font-mono text-xs leading-relaxed text-textsecondary">
           © {new Date().getFullYear()} Syeda Zaidi · Built with React + TypeScript
         </span>
-        <span className="font-mono text-xs leading-relaxed text-textsecondary">
-          Edinburgh
-        </span>
+        <div className="flex items-center gap-5">
+          <span className="font-mono text-xs leading-relaxed text-textsecondary">Edinburgh</span>
+          <a className="editorial-link" href="#privacy">Privacy &amp; Credits</a>
+        </div>
       </div>
     </footer>
   );

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-const links = ['About', 'Skills', 'Projects', 'Contact'];
+const links = ['About', 'Skills', 'Projects', 'Reading Notes', 'Contact'];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -13,7 +13,7 @@ export default function Navbar() {
   }, []);
 
   const scrollTo = (id: string) => {
-    document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: 'auto' });
+    document.getElementById(id.toLowerCase().replaceAll(' ', '-'))?.scrollIntoView({ behavior: 'auto' });
     setMenuOpen(false);
   };
 
@@ -47,7 +47,7 @@ export default function Navbar() {
             href="mailto:syeda@zaidi.dev"
             className="editorial-link"
           >
-            Hire me
+            Say hello
           </a>
         </nav>
 
