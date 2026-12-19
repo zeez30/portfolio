@@ -14,10 +14,10 @@ export default function App() {
       <Navbar />
       <main id="content" tabIndex={-1}>
         <Hero />
+        <About />
         <Projects />
         <Skills />
         <ReadingNotes />
-        <About />
         <Contact />
         <Privacy />
       </main>

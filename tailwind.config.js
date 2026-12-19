@@ -4,14 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: '#220000',
+        bg: '#160006',
         surface: '#370f0e',
-        border: '#754a45',
-        accent: '#ffb59f',
-        'accent-dim': '#754a45',
-        violet: '#754a45',
-        textprimary: '#fff1e3',
-        textsecondary: '#f3dfcc',
+        border: '#683946',
+        accent: '#c08598',
+        'accent-dim': '#683946',
+        violet: '#683946',
+        textprimary: '#d3aab4',
+        textsecondary: '#c299a3',
       },
       fontFamily: {
         editorial: ['Georgia', '"Times New Roman"', 'serif'],
