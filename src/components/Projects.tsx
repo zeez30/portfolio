@@ -80,7 +80,7 @@ export default function Projects() {
       <div className="section-space border-t border-border">
         <div className="mb-10 md:mb-14 text-center">
           <span className="section-label">
-            03 / Projects
+            02 / Projects
           </span>
           <h2 className="section-heading">
             Things I've built

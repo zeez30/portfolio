@@ -10,11 +10,6 @@ export interface Project {
   status?: 'private' | 'live';
 }
 
-export interface SkillGroup {
-  label: string;
-  skills: string[];
-}
-
 export const projects: Project[] = [
   {
     "id": "cue",
@@ -167,19 +162,4 @@ export const projects: Project[] = [
     "liveLabel": "Try disagreeing ↗",
     "status": "live"
   }
-];
-
-export const skillGroups: SkillGroup[] = [
-  {
-    label: 'Languages',
-    skills: ['TypeScript', 'JavaScript', 'Java', 'C#', 'Python', 'SQL'],
-  },
-  {
-    label: 'Development',
-    skills: ['React', 'Android', 'ASP.NET Core', 'Node.js', 'Express', 'REST APIs'],
-  },
-  {
-    label: 'Tools',
-    skills: ['Git', 'GitHub', 'JetBrains IDEs', 'Visual Studio', 'Vite', 'SQL Server'],
-  },
 ];

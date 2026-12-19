@@ -1,6 +1,12 @@
 import { useState, useEffect } from 'react';
 
-const links = ['About', 'Skills', 'Projects', 'Reading Notes', 'Contact'];
+const links = [
+  { label: 'About', id: 'about' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'How I work', id: 'skills' },
+  { label: 'Reading Notes', id: 'reading-notes' },
+  { label: 'Contact', id: 'contact' },
+];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -13,7 +19,7 @@ export default function Navbar() {
   }, []);
 
   const scrollTo = (id: string) => {
-    document.getElementById(id.toLowerCase().replaceAll(' ', '-'))?.scrollIntoView({ behavior: 'auto' });
+    document.getElementById(id)?.scrollIntoView({ behavior: 'auto' });
     setMenuOpen(false);
   };
 
@@ -34,13 +40,13 @@ export default function Navbar() {
 
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-8">
-          {links.map((l) => (
+          {links.map(({ label, id }) => (
             <button
-              key={l}
-              onClick={() => scrollTo(l)}
+              key={id}
+              onClick={() => scrollTo(id)}
               className="font-mono text-sm text-textsecondary hover:text-accent transition-colors tracking-wide"
             >
-              {l}
+              {label}
             </button>
           ))}
           <a
@@ -69,13 +75,13 @@ export default function Navbar() {
 
       {/* Mobile menu */}
         <nav id="mobile-navigation" aria-label="Mobile navigation" hidden={!menuOpen} className={`${menuOpen ? 'flex' : 'hidden'} md:hidden bg-surface border-b border-border page-grid py-4 flex-col gap-4`}>
-          {links.map((l) => (
+          {links.map(({ label, id }) => (
             <button
-              key={l}
-              onClick={() => scrollTo(l)}
+              key={id}
+              onClick={() => scrollTo(id)}
               className="text-left font-mono text-sm text-textsecondary hover:text-accent transition-colors"
             >
-              {l}
+              {label}
             </button>
           ))}
         </nav>
