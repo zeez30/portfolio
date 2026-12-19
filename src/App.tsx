@@ -12,14 +12,14 @@ export default function App() {
   return (
     <>
       <Navbar />
-      <main>
-      <Hero />
-      <About />
-      <Projects />
-      <Skills />
-      <ReadingNotes />
-      <Contact />
-      <Privacy />
+      <main id="content" tabIndex={-1}>
+        <Hero />
+        <Projects />
+        <Skills />
+        <ReadingNotes />
+        <About />
+        <Contact />
+        <Privacy />
       </main>
       <Footer />
     </>

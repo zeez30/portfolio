@@ -1,8 +1,8 @@
 export default function About() {
   return (
     <section id="about" className="page-grid">
-      <div className="section-space border-t border-border flex flex-col gap-10">
-      <div className="text-center">
+      <div className="section-space editorial-grid border-t border-border">
+      <div className="min-w-0">
       <span className="section-label">
         01 / About
       </span>
@@ -10,7 +10,7 @@ export default function About() {
         About
       </h2>
       </div>
-      <div className="w-full max-w-[62ch] mx-auto text-left text-textsecondary text-base md:text-lg leading-relaxed space-y-6">
+      <div className="w-full max-w-[62ch] text-left text-textsecondary text-base md:text-lg leading-relaxed space-y-6">
         <p>
           I tend to turn small inconveniences into side projects. I like figuring out what makes something awkward to use and trying a different approach. That’s what draws me to front-end development and UI/UX design.
         </p>

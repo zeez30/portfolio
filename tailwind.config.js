@@ -4,25 +4,23 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg:            '#111110',   // near-black
-        surface:       '#181817',   // slightly lifted panel
-        border:        '#333331',   // quiet gray
-        accent:        '#f0efe9',   // off-white ink
-        'accent-dim':  '#2a2a28',
-        violet:        '#2a2a28',
-        textprimary:   '#f0efe9',   // off-white ink
-        textsecondary: '#aaa9a2',   // readable secondary ink
+        bg: '#220000',
+        surface: '#370f0e',
+        border: '#754a45',
+        accent: '#ffb59f',
+        'accent-dim': '#754a45',
+        violet: '#754a45',
+        textprimary: '#fff1e3',
+        textsecondary: '#f3dfcc',
       },
       fontFamily: {
-        editorial: ['"Libre Baskerville"', 'Georgia', 'serif'],
-        urdu: ['"Noto Nastaliq Urdu"', 'serif'],
-        display: ['"Courier Prime"', 'monospace'],
-        body:    ['"Courier Prime"', 'monospace'],
-        mono:    ['"Courier Prime"', 'monospace'],
+        editorial: ['Georgia', '"Times New Roman"', 'serif'],
+        urdu: ['"Noto Nastaliq Urdu"', '"Noto Naskh Arabic"', 'serif'],
+        display: ['Georgia', '"Times New Roman"', 'serif'],
+        body: ['system-ui', 'sans-serif'],
+        mono: ['system-ui', 'sans-serif'],
       },
     },
   },
   plugins: [],
 }
-
-

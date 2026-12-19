@@ -4,58 +4,34 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
-  section[id] { scroll-margin-top: 5rem; }
-  :focus-visible { outline: 2px solid #f0efe9; outline-offset: 6px; }
+  section[id] { scroll-margin-top: 1.25rem; }
+  :focus-visible { outline: 2px solid #ffb59f; outline-offset: 4px; }
   body {
-    background-color: #111110;
-    color: #f0efe9;
-    font-family: 'Courier Prime', monospace;
+    @apply bg-bg text-textprimary font-body;
+    color-scheme: dark;
     -webkit-font-smoothing: antialiased;
   }
 }
 
 @layer components {
-  .page-grid { @apply w-full max-w-[1280px] mx-auto px-6 md:px-10; }
-  .section-space { @apply py-16 md:py-24; }
-  .editorial-grid { @apply grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-10; }
-  .section-label { @apply block font-mono text-xs text-textsecondary tracking-widest uppercase mb-5; }
-  .section-heading { @apply font-editorial font-normal text-3xl lg:text-4xl text-textprimary leading-snug; }
+  .page-grid { @apply w-full max-w-[1240px] mx-auto px-4 sm:px-6 md:px-10; }
+  .section-space { @apply py-10 md:py-14; }
+  .editorial-grid { @apply grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-10; }
+  .section-label { @apply sr-only; }
+  .section-heading { @apply font-editorial font-normal text-textprimary; font-size: clamp(2.25rem, 4.2vw, 3.55rem); line-height: 1.1; letter-spacing: -.035em; }
   .editorial-link { @apply inline-flex items-center min-h-11 text-sm text-textprimary underline decoration-border underline-offset-4 hover:decoration-accent transition-colors; }
-  .urdu-name { @apply font-urdu text-xl text-textsecondary; line-height: 2.5; padding-block: 0.25rem; }
+  .urdu-name { @apply font-urdu text-accent; font-size: clamp(1.35rem, 2.75vw, 1.66rem); line-height: 2.4; }
+  .masthead-bar { @apply flex flex-wrap items-center justify-between gap-x-5 gap-y-0 py-2; min-height: 4.3rem; }
+  .masthead-home { @apply font-editorial italic text-lg hover:text-accent; }
+  .masthead-nav { @apply flex flex-wrap gap-x-3 sm:gap-x-5; }
+  .masthead-nav a { @apply inline-flex items-center min-h-11 text-textsecondary hover:text-accent hover:underline; font-size: .85rem; }
+  .masthead { padding: clamp(3rem, 6vw, 5.25rem) 0 clamp(2.8rem, 5vw, 4.3rem); }
+  .masthead-name { @apply font-editorial font-normal; font-size: clamp(2.9rem, 11.5vw, 7.6rem); line-height: .95; letter-spacing: -.065em; }
+  .masthead-identity { @apply flex flex-wrap items-baseline gap-x-6; margin-top: .7rem; }
+  .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-10 focus:bg-bg focus:p-3; }
 }
-
-@layer utilities {
-  .text-gradient {
-    color: #f0efe9;
-  }
-  .border-gradient {
-    border: 1px solid #333331;
-    background-color: #181817;
-  }
-}
-
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: #111110; }
-::-webkit-scrollbar-thumb { background: #333331; border-radius: 2px; }
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.fade-up { animation: fadeUp 0.5s ease forwards; }
-.fade-up-delay-1 { animation-delay: 0.1s; opacity: 0; }
-.fade-up-delay-2 { animation-delay: 0.2s; opacity: 0; }
-.fade-up-delay-3 { animation-delay: 0.3s; opacity: 0; }
-.fade-up-delay-4 { animation-delay: 0.4s; opacity: 0; }
-
-@keyframes blink {
-  0%, 49%  { opacity: 1; }
-  50%, 100% { opacity: 0; }
-}
-.cursor-blink { animation: blink 1s step-end infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .fade-up { opacity: 1; transform: none; }
+  *, *::before, *::after { transition: none !important; }
 }
