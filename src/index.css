@@ -35,3 +35,30 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Reading rhythm: keep existing sections and palette. */
+.page-grid { max-width: min(100%, 84rem); }
+.masthead-nav a, .editorial-link { font-size: 1rem; }
+#home .masthead-identity p:not(.urdu-name),
+#about p, #projects p, #skills p, #reading-notes p, #contact p, #privacy p {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+#projects h4 { font-size: 1.125rem; line-height: 1.45; }
+#projects article span, #reading-notes summary span.text-textsecondary, footer span.text-textsecondary {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+#about .max-w-\[62ch\], #projects .max-w-\[62ch\],
+#contact .max-w-\[62ch\], #privacy .max-w-\[62ch\],
+#reading-notes .max-w-\[72ch\] { max-width: 74ch; }
+#reading-notes summary { padding-block: 1.15rem; }
+@media (min-width: 768px) {
+  #about .editorial-grid, #reading-notes .editorial-grid, #projects article {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.45fr);
+  }
+  #home .masthead-identity p:not(.urdu-name), #about p, #projects p,
+  #skills p, #reading-notes p, #contact p, #privacy p {
+    font-size: 1.25rem;
+  }
+}
