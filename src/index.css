@@ -23,6 +23,7 @@
   .urdu-name { @apply font-urdu text-accent; font-size: clamp(1.35rem, 2.75vw, 1.66rem); line-height: 2.4; }
   .masthead-bar { @apply flex flex-wrap items-center justify-between gap-x-5 gap-y-0 py-2; min-height: 4.3rem; }
   .masthead-home { @apply font-editorial italic text-lg hover:text-accent; }
+  .masthead-home-urdu { @apply inline-flex items-center min-h-11 font-urdu not-italic whitespace-nowrap; font-size: 1.3rem; line-height: 2.1; }
   .masthead-nav { @apply flex flex-wrap gap-x-3 sm:gap-x-5; }
   .masthead-nav a { @apply inline-flex items-center min-h-11 text-textsecondary hover:text-accent hover:underline; font-size: .85rem; }
   .masthead { padding: clamp(3rem, 6vw, 5.25rem) 0 clamp(2.8rem, 5vw, 4.3rem); }

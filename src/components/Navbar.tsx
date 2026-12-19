@@ -12,7 +12,9 @@ export default function Navbar() {
       <a className="skip-link" href="#content">Skip to content</a>
       <header className="border-b border-border">
         <div className="page-grid masthead-bar">
-          <a className="masthead-home" href="#home" aria-label="Syeda Zaidi, home">Syeda Zaidi</a>
+          <a className="masthead-home masthead-home-urdu" href="#home" aria-label="Syeda Zaidi, home">
+            <span lang="ur" dir="rtl">سیدہ زیدی</span>
+          </a>
           <nav className="masthead-nav" aria-label="Main">
             {links.map(({ label, id }) => <a key={id} href={'#' + id}>{label}</a>)}
           </nav>
