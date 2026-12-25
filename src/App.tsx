@@ -12,7 +12,7 @@ export default function App() {
   return (
     <>
       <Navbar />
-      <main id="content" tabIndex={-1}>
+      <main className="shell" id="content" tabIndex={-1}>
         <Hero />
         <About />
         <Projects />

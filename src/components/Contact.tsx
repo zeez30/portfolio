@@ -1,47 +1,5 @@
 export default function Contact() {
   return (
-    <section id="contact" className="page-grid">
-      <div className="section-space border-t border-border flex flex-col gap-10">
-        <div className="min-w-0 text-center">
-          <span className="section-label">
-            05 / Contact
-          </span>
-          <h2 className="section-heading">
-            Say hello
-          </h2>
-        </div>
-        <div className="min-w-0 w-full max-w-[62ch] mx-auto text-left text-base md:text-lg">
-          <p className="font-body text-textsecondary text-base md:text-lg leading-relaxed max-w-[62ch] mb-8">
-            I’m interested in digital consulting and project delivery, especially work that starts with figuring out what people need and helps a team turn it into something useful.
-          </p>
-
-          <a
-            href="mailto:syeda@zaidi.dev"
-            className="inline-block max-w-full break-words text-xl sm:text-2xl text-textprimary underline decoration-textsecondary underline-offset-8 hover:decoration-accent transition-colors py-2 mb-8"
-          >
-            syeda@zaidi.dev
-          </a>
-
-          <div className="flex flex-wrap gap-8">
-            <a
-              href="https://github.com/zeez30"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="editorial-link"
-            >
-              GitHub ↗
-            </a>
-            <a
-              href="https://www.linkedin.com/in/syeda-zaidi-16b3a0252/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="editorial-link"
-            >
-              LinkedIn ↗
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <section className="sector" id="contact" aria-labelledby="contact-title"><div className="section-bar"><h2 id="contact-title">Say hello</h2><span className="tiny">Contact</span></div><div className="contact-panel"><p>I’m interested in digital consulting and project delivery, especially work that starts with figuring out what people need and helps a team turn it into something useful.</p><div className="contact-actions"><a className="email" href="mailto:syeda@zaidi.dev">syeda@zaidi.dev</a><div className="actions"><a className="btn" href="https://github.com/zeez30" target="_blank" rel="noopener noreferrer">GitHub</a><a className="btn" href="https://www.linkedin.com/in/syeda-zaidi-16b3a0252/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div></div></section>
   );
 }

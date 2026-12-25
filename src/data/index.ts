@@ -7,7 +7,7 @@ export interface Project {
   github?: string;
   live?: string;
   liveLabel?: string;
-  status?: 'private' | 'live';
+  status?: 'private' | 'live' | 'in-progress';
 }
 
 export const projects: Project[] = [
@@ -161,5 +161,31 @@ export const projects: Project[] = [
     "live": "https://cpp.zaidi.dev",
     "liveLabel": "Try disagreeing ↗",
     "status": "live"
+  },
+  {
+    "id": "maths-practice",
+    "title": "Maths Practice",
+    "subtitle": "Independent maths practice and question generation",
+    "reflections": [
+      {
+        "label": "Why I'm building it",
+        "text": "I tutor maths to children across Scotland and England. I wanted them to have somewhere they could practise individual skills independently, without having to search for worksheets or pay for another subscription."
+      },
+      {
+        "label": "What I'm working on",
+        "text": "I'm building a website that generates maths questions by topic and difficulty, lets students check their answers and shows them worked solutions. The aim is to cover skills across the Scottish and English curricula."
+      },
+      {
+        "label": "What I'm exploring",
+        "text": "I'm currently testing a small set of question templates and their marking. I want students to be able to keep practising a skill with different questions, rather than run out of exercises on a worksheet."
+      }
+    ],
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Question generation"
+    ],
+    "status": "in-progress"
   }
 ];

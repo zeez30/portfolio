@@ -1,98 +1,50 @@
 import { projects, type Project } from '../data';
 
-const statusLabel: Record<NonNullable<Project['status']>, string> = {
-  private: 'Private repository',
-  live: 'Live',
-};
-
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const status = project.status === 'in-progress' ? 'IN PROGRESS' : project.status === 'private' ? 'PRIVATE' : project.status === 'live' ? 'LIVE' : 'PORTFOLIO';
   return (
-    <article className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-10 border-t border-border py-8 md:py-10">
-      {/* Header */}
-      <div className="flex flex-col items-start gap-3">
-        <h3 className="font-display font-bold text-textprimary text-xl md:text-2xl leading-snug">
-          {project.title}
-        </h3>
-        <span className="font-mono text-sm text-textsecondary">
-          {project.subtitle}
-        </span>
-        {project.status && (
-          <span className="font-mono text-sm text-textsecondary">
-            {statusLabel[project.status]}
-          </span>
-        )}
-      </div>
-
-      <div className="min-w-0 space-y-5">
-      {/* Description */}
-      {project.reflections.map(({ label, text }) => (
-        <div key={label || text} className="max-w-[62ch]">
-          {label && <h4 className="font-display font-semibold text-textprimary mb-1">{label}</h4>}
-          <p className="font-body text-textsecondary text-base md:text-lg leading-relaxed">{text}</p>
+    <article className={project.status === 'in-progress' ? 'project featured-project' : 'project'}>
+      <div className="card-top"><span>PROJECT / {String(index + 1).padStart(2, '0')}</span><span>{status}</span></div>
+      {project.id === 'clearpath' ? (
+        <div className="project-frame clear">
+          <img alt="Clearpath actual standard and guided reading modes compared" src="/project-art/clearpath.jpg" />
+          <span className="visual-caption">ACTUAL INTERFACE / STANDARD + GUIDED</span>
         </div>
-      ))}
-
-      {/* Tags */}
-      <div className="flex flex-wrap gap-x-5 gap-y-2">
-        {project.tags.map((tag) => (
-          <span
-            key={tag}
-            className="font-mono text-sm text-textsecondary"
-          >
-            {tag}
-          </span>
-        ))}
-      </div>
-
-      {/* Links */}
-      {(project.github || project.live) && (
-        <div className="flex flex-wrap gap-x-6 gap-y-2">
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="editorial-link"
-            >
-              GitHub ↗
-            </a>
-          )}
-          {project.live && (
-            <a
-              href={project.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="editorial-link"
-            >
-              {project.liveLabel ?? 'Live site ↗'}
-            </a>
-          )}
+      ) : (
+        <div className="project-frame">
+          <img className="concept" alt="" src={`/project-art/${project.id}.svg`} />
+          <span className="visual-caption">PROJECT CONCEPT</span>
         </div>
       )}
+      <div className="project-body">
+        <h3>{project.title}</h3>
+        <p className="subtitle">{project.subtitle}</p>
+        {project.status === 'in-progress' && <p className="featured-reason">{project.reflections[0].text}</p>}
+        <div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+        <details>
+          <summary>Project reflections <span aria-hidden="true" className="plus" /></summary>
+          <div className="reflection">
+            {(project.status === 'in-progress' ? project.reflections.slice(1) : project.reflections).map(({label,text}) => (
+              <div key={label || text}>{label && <h4>{label}</h4>}<p>{text}</p></div>
+            ))}
+          </div>
+        </details>
+        <div className="project-links">
+          {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer">GitHub</a>}
+          {project.live && <a href={project.live} target="_blank" rel="noopener noreferrer">{(project.liveLabel ?? 'Live site').replace(' ↗','')}</a>}
+          {project.status === 'private' && <span>Private repository</span>}
+        </div>
       </div>
     </article>
   );
 }
 
 export default function Projects() {
+  const ordered = [...projects].sort((a,b) => Number(b.status === 'in-progress') - Number(a.status === 'in-progress'));
   return (
-    <section id="projects" className="page-grid">
-      <div className="section-space border-t border-border">
-        <div className="mb-10 md:mb-14 text-center">
-          <span className="section-label">
-            02 / Projects
-          </span>
-          <h2 className="section-heading">
-            Things I've built
-          </h2>
-        </div>
-
-        <div className="border-b border-border">
-          {projects.map((p) => (
-            <ProjectCard key={p.id} project={p} />
-          ))}
-        </div>
-      </div>
+    <section className="sector" id="projects" aria-labelledby="projects-title">
+      <div className="section-bar"><h2 id="projects-title">Things I've built</h2><span className="tiny">Project archive · {String(projects.length).padStart(2,'0')}</span></div>
+      <div className="project-grid">{ordered.map((project,index) => <ProjectCard key={project.id} project={project} index={index} />)}</div>
     </section>
   );
 }
