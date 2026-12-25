@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 430">
-      <defs><radialGradient id="halo"><stop stop-color="#65091f" stop-opacity=".48"/><stop offset="1" stop-color="#65091f" stop-opacity="0"/></radialGradient>
+      <defs><radialGradient id="halo"><stop stop-color="#500012" stop-opacity=".48"/><stop offset="1" stop-color="#500012" stop-opacity="0"/></radialGradient>
       </defs>
       <rect x="0" y="0" width="520" height="430" fill="url(#halo)"/>
-      <g fill="none" stroke="#682733" opacity=".44" stroke-dasharray="3 7"><circle cx="260" cy="205" r="185"/><circle cx="260" cy="205" r="154"/><path d="M23 205H497M260 22V401"/></g>
-      <g stroke="#b46c74" fill="none" stroke-width="1.2"><path d="M40 105V74H71M449 74H480V105M40 305V336H71M449 336H480V305"/><path d="M253 205h14m-7-7v14"/></g>
-      <g fill="#c9a4a2" font-family="monospace" font-size="10"><text x="40" y="59">FORM / 01</text><text x="480" y="59" text-anchor="end">Y • X • Z</text><text x="40" y="356">VECTOR FIELD</text><text x="480" y="356" text-anchor="end">FIG. 01</text></g></svg>
+      <g fill="none" stroke="#580015" opacity=".44" stroke-dasharray="3 7"><circle cx="260" cy="205" r="185"/><circle cx="260" cy="205" r="154"/><path d="M23 205H497M260 22V401"/></g>
+      <g stroke="#80162e" fill="none" stroke-width="1.2"><path d="M40 105V74H71M449 74H480V105M40 305V336H71M449 336H480V305"/><path d="M253 205h14m-7-7v14"/></g>
+      <g fill="#b8a6a1" font-family="monospace" font-size="10"><text x="40" y="59">FORM / 01</text><text x="480" y="59" text-anchor="end">Y • X • Z</text><text x="40" y="356">VECTOR FIELD</text><text x="480" y="356" text-anchor="end">FIG. 01</text></g></svg>

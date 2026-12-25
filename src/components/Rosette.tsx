@@ -25,7 +25,7 @@ for (let u = 0; u < U_COUNT; u++) {
   }
 }
 
-const depthColours = ['#48101d', '#6b1829', '#892336', '#a83b4a', '#c15b65'];
+const depthColours = ['#3c0313', '#54071c', '#740e28', '#901632', '#ae2642'];
 
 function paint(ctx: CanvasRenderingContext2D, angle: number) {
   // Rotate the actual x/y/z coordinates, then apply perspective. The far side
@@ -55,8 +55,8 @@ function paint(ctx: CanvasRenderingContext2D, angle: number) {
   ctx.lineJoin = 'round';
   // Draw distant lines first and let only the nearer ones cast a soft red glow.
   paths.forEach((path, i) => {
-    ctx.shadowBlur = i >= 3 ? 6 : 0;
-    ctx.shadowColor = '#940d2b';
+    ctx.shadowBlur = i >= 3 ? 9 : 0;
+    ctx.shadowColor = '#800020';
     ctx.strokeStyle = depthColours[i];
     ctx.lineWidth = .65 + i * .13;
     ctx.stroke(path);
