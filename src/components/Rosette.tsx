@@ -64,7 +64,7 @@ function paint(ctx: CanvasRenderingContext2D, angle: number) {
   ctx.shadowBlur = 0;
 }
 
-export default function Rosette({ paused }: { paused: boolean }) {
+export default function Rosette() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const angle = useRef(0);
   useEffect(() => {
@@ -94,7 +94,7 @@ export default function Rosette({ paused }: { paused: boolean }) {
     const start = () => {
       stop();
       paint(ctx, angle.current);
-      if (!paused && !motion.matches && visible && !document.hidden) frame = requestAnimationFrame(tick);
+      if (!motion.matches && visible && !document.hidden) frame = requestAnimationFrame(tick);
     };
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; start(); });
     observer.observe(element);
@@ -107,6 +107,6 @@ export default function Rosette({ paused }: { paused: boolean }) {
       motion.removeEventListener('change', start);
       document.removeEventListener('visibilitychange', start);
     };
-  }, [paused]);
+  }, []);
   return <canvas className="mesh" width={WIDTH} height={HEIGHT} ref={canvas} role="img" aria-label="Burgundy wireframe rosette rotating in three dimensions" />;
 }
