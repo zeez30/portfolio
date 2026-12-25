@@ -20,16 +20,10 @@ main{padding-top:34px}.tiny{font:13px var(--mono);color:#c28a8d;letter-spacing:.
 /* The frame stays fixed while the rosette gently turns in front of it. */
 .visual .mesh, .visual .mesh-frame { grid-area: 1 / 1; width: 100%; height: auto; max-height: 450px; object-fit: contain; }
 .visual .mesh-frame { display: block; }
-.visual .mesh { position: relative; transform-origin: center 47.67%; transform: scale(.92); animation: rosette-turn 12s ease-in-out infinite, rosette-light 7s ease-in-out infinite; }
-.visual.motion-paused .mesh { animation-play-state: paused; }
-@keyframes rosette-turn {
-  0%,100% { transform: perspective(750px) rotateY(-17deg) rotateZ(-6deg) scale(.92); }
-  50% { transform: perspective(750px) rotateY(17deg) rotateZ(6deg) scale(.92); }
-}
-@keyframes rosette-light { 0%,100% { opacity: .82; } 50% { opacity: 1; } }
+.visual .mesh { position: relative; }
 .motion-control { position: absolute; right: 10px; bottom: 8px; padding: 7px 10px; min-height: 36px; border: 1px solid var(--line); border-radius: 0; color: var(--muted); background: #0d080a; font: 11px var(--mono); cursor: pointer; }
 .motion-control:hover { color: var(--text); border-color: var(--accent); }
 .motion-control:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .project-frame .concept { filter: hue-rotate(18deg) saturate(1.22) brightness(.82) drop-shadow(0 0 4px #8b132e); }
 @media(max-width:650px) { .visual .mesh, .visual .mesh-frame { max-height: 265px; } }
-@media(prefers-reduced-motion:reduce) { .visual .mesh { animation: none; transform: scale(.92); } .motion-control { display: none; } }
+@media(prefers-reduced-motion:reduce) { .motion-control { display: none; } }
