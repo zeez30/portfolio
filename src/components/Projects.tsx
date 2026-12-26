@@ -7,6 +7,9 @@ const projectScreens: Record<string, AppScreenshot[]> = {
     {src:'/project-art/screens/zaidi-maths-home.webp',label:'Welcome screen',alt:'Actual Zaidi Maths welcome screen, showing the teal maths-symbol graphic and start practising button.'},
     {src:'/project-art/screens/zaidi-maths-worked.webp',label:'Worked question',alt:'Actual Zaidi Maths area question with an illustrative submitted answer of 593, a labelled diagram, worked steps and the correct answer of 592 square centimetres.'},
   ],
+  'sudoku': [
+    {src:'/project-art/screens/sudoku-game.webp',label:'Puzzle gameplay',alt:'Actual Sudoku puzzle interface with the amber logic grid, Easy mode untimed, game setup, number pad and pencil marks in the selected cell.'},
+  ],
   'clearpath': [
     {src:'/project-art/clearpath.jpg',label:'Standard and guided reading',alt:'Clearpath’s actual standard and guided reading modes compared.'},
   ],
