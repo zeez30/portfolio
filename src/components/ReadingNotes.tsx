@@ -3,7 +3,7 @@ import { currentlyReading, readingRatings } from '../data/reading';
 export default function ReadingNotes() {
   return (
     <section className="sector" id="reading-notes" aria-labelledby="reading-title">
-      <div className="section-bar"><h2 id="reading-title">Reading shelf</h2><span className="tiny">Personal interests</span></div>
+      <div className="section-bar"><div><div className="section-index">04 / READING</div><h2 id="reading-title">Reading shelf</h2></div><span className="tiny">Personal interests</span></div>
       <div className="reading-panel">
         <div className="current">
           <span className="tiny">Currently reading</span>
@@ -24,3 +24,4 @@ export default function ReadingNotes() {
     </section>
   );
 }
+

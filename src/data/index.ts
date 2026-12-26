@@ -164,7 +164,7 @@ export const projects: Project[] = [
   },
   {
     "id": "maths-practice",
-    "title": "Maths Practice",
+    "title": "Zaidi Maths",
     "subtitle": "Independent maths practice and question generation",
     "reflections": [
       {
@@ -177,7 +177,7 @@ export const projects: Project[] = [
       },
       {
         "label": "What I'm exploring",
-        "text": "I'm currently testing a small set of question templates and their marking. I want students to be able to keep practising a skill with different questions, rather than run out of exercises on a worksheet."
+        "text": "I’m currently testing the question generators and their marking with students. I want students to be able to keep practising a skill with different questions, rather than run out of exercises on a worksheet."
       }
     ],
     "tags": [
@@ -186,6 +186,9 @@ export const projects: Project[] = [
       "JavaScript",
       "Question generation"
     ],
+    "live": "https://maths.zaidi.dev/",
+    "liveLabel": "Try Zaidi Maths ↗",
     "status": "in-progress"
   }
 ];
+
