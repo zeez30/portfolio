@@ -202,3 +202,23 @@ footer{font-size:12px}
   footer{font-size:11px}
 }
 @media(max-width:355px){.top nav a{font-size:11px}.hero-index a+a{padding-left:8px}.hero-index a span:first-child{font-size:10px}.hero-index a span:last-child{font-size:11px}.hero-top .tiny{font-size:10px}}
+
+/* One display family for the personal masthead, section headings and project names. */
+.sector .section-bar h2,.project-body h3{font-family:Oxanium,var(--mono);font-weight:600;letter-spacing:-.035em;line-height:1.04}
+.project-body h3{overflow-wrap:anywhere}
+
+/* Application screenshots retain their real colours and proportions. */
+.project-frame.actual,.featured-project .project-frame.actual{margin:0;display:flex;flex-direction:column;align-items:stretch;justify-content:start;height:auto;min-height:0;overflow:hidden;background:#100a0d;border:1px solid #5b2736}
+.project-frame.actual::before,.project-frame.actual::after{content:none}
+.screenshot-link{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/10;overflow:hidden;background:#0c0709}
+.screenshot-link img{width:100%;height:100%;object-fit:contain;display:block;filter:none}
+.screenshot-open{position:absolute;bottom:9px;right:9px;padding:7px 9px;background:#10070be8;border:1px solid #8a4555;color:#f0d8d0;font:12px/1.3 var(--mono);text-decoration:none}
+.screenshot-link:hover .screenshot-open,.screenshot-link:focus-visible .screenshot-open{background:#590c25}
+.screenshot-caption{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 13px;background:#160b10;border-top:1px solid #512331}
+.actual-label{color:#d8a7a6;font:12px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.screenshot-description{color:#e0c8c0;font:13px/1.5 var(--mono)}
+.screenshot-tabs{display:flex;gap:5px 9px;flex-wrap:wrap;align-items:center}
+.screenshot-tabs button{display:inline-flex;min-height:44px;align-items:center;justify-content:center;background:#1e0c15;border:1px solid #633444;color:#dcd0ca;font:13px/1.3 var(--mono);cursor:pointer;padding:7px 10px}
+.screenshot-tabs button[aria-pressed="true"]{border-color:#ab4e62;background:#3b0d20;color:#f9e5de}
+.screenshot-tabs button:hover{background:#37101f}
+@media(max-width:680px){.project-frame.actual,.featured-project .project-frame.actual{height:auto;margin:4px 0 0}.screenshot-link{aspect-ratio:16/10}.screenshot-caption{padding:8px 10px;gap:5px 10px}.screenshot-open{font-size:11px}.screenshot-description{font-size:12px}.screenshot-tabs button{font-size:12px}}

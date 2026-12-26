@@ -1,4 +1,37 @@
+import { useState } from 'react';
 import { projects, type Project } from '../data';
+
+type AppScreenshot = { src: string; label: string; alt: string };
+const projectScreens: Record<string, AppScreenshot[]> = {
+  'maths-practice': [
+    {src:'/project-art/screens/zaidi-maths-home.webp',label:'Welcome screen',alt:'Actual Zaidi Maths welcome screen, showing the teal maths-symbol graphic and start practising button.'},
+    {src:'/project-art/screens/zaidi-maths-worked.webp',label:'Worked question',alt:'Actual Zaidi Maths area question with an illustrative submitted answer of 593, a labelled diagram, worked steps and the correct answer of 592 square centimetres.'},
+  ],
+  'clearpath': [
+    {src:'/project-art/clearpath.jpg',label:'Standard and guided reading',alt:'Clearpath’s actual standard and guided reading modes compared.'},
+  ],
+  'image-analysis': [
+    {src:'/project-art/screens/image-analysis-calibration-1440.webp',label:'Synthetic calibration sample',alt:'Actual Image Analysis Platform calibration interface with a labelled synthetic grain sample, a 100 micrometre scale, two measurement lines and an ellipse.'},
+  ],
+  'cpp': [
+    {src:'/project-art/screens/centre-for-public-perception.webp',label:'Study landing page',alt:'Actual Centre for Public Perception mock-research study landing page.'},
+    {src:'/project-art/screens/centre-for-public-perception-survey.webp',label:'Survey question',alt:'Actual Centre for Public Perception satirical survey question: Do you think Fatima is funny?'},
+  ],
+};
+function ProjectScreens({ screens, title }: { screens: AppScreenshot[]; title:string }) {
+  const [active,setActive]=useState(0);
+  const selected=screens[active];
+  return <figure className="project-frame actual" aria-label={title+' interface screenshots'}>
+    <a className="screenshot-link" href={selected.src} target="_blank" rel="noopener noreferrer" aria-label={'Open full-size '+title+' screenshot: '+selected.label}>
+      <img src={selected.src} alt={selected.alt}/>
+      <span className="screenshot-open" aria-hidden="true">View full size ↗</span>
+    </a>
+    <figcaption className="screenshot-caption">
+      <span className="actual-label">Actual interface</span>
+      {screens.length>1 ? <div className="screenshot-tabs" aria-label="Choose screenshot">{screens.map((shot,index)=><button type="button" aria-pressed={index===active} onClick={()=>setActive(index)} key={shot.src}>{shot.label}</button>)}</div> : <span className="screenshot-description">{selected.label}</span>}
+    </figcaption>
+  </figure>;
+}
 
 function ProjectEntry({ project, index }: { project: Project; index: number }) {
   const status = project.status === 'in-progress' ? 'IN PROGRESS' : project.status === 'private' ? 'PRIVATE' : project.status === 'live' ? 'LIVE' : 'PORTFOLIO';
@@ -26,12 +59,7 @@ function ProjectEntry({ project, index }: { project: Project; index: number }) {
           {project.status === 'private' && <span>Private repository</span>}
         </div>
       </div>
-      {project.id === 'clearpath' ? (
-        <div className="project-frame clear">
-          <img alt="Clearpath actual standard and guided reading modes compared" src="/project-art/clearpath.jpg" />
-          <span className="visual-caption">ACTUAL INTERFACE / STANDARD + GUIDED</span>
-        </div>
-      ) : (
+      {projectScreens[project.id] ? <ProjectScreens screens={projectScreens[project.id]} title={project.title}/> : (
         <div className="project-frame">
           <span className="frame-id" aria-hidden="true">SZ / {String(index+1).padStart(2,'0')}</span><span className="frame-scale" aria-hidden="true" /><span className="frame-reticle" aria-hidden="true" /><span className="project-watermark" aria-hidden="true">{String(index + 1).padStart(2,'0')}</span>
           <img className="concept" alt="" src={`/project-art/${project.id}.svg`} />
