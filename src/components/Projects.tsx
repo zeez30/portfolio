@@ -46,49 +46,34 @@ function ProjectScreens({ screens, title }: { screens: AppScreenshot[]; title:st
 }
 
 function ProjectEntry({ project, index }: { project: Project; index: number }) {
-  const status = project.status === 'in-progress' ? 'IN PROGRESS' : project.status === 'private' ? 'PRIVATE' : project.status === 'live' ? 'LIVE' : 'PORTFOLIO';
-  const [lead, ...rest] = project.reflections;
-  const featured = project.status === 'in-progress';
-  return (
-    <article className={featured ? 'project featured-project' : 'project'} aria-labelledby={`project-${project.id}`}>
-      <div className="card-top"><span className="archive-number">{String(index + 1).padStart(2, '0')}</span><span className="project-status">{status}</span></div>
-      <div className="project-body">
-        <div className="project-kicker">{featured ? 'CURRENT PROJECT' : 'CASE STUDY'} / {project.subtitle}</div>
-        <h3 id={`project-${project.id}`}>{project.title}</h3>
-        {lead && <div className="project-lead"><h4>{lead.label}</h4><p>{lead.text}</p></div>}
-        <div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-        {rest.length > 0 && <details>
-          <summary>Project reflections <span aria-hidden="true" className="plus" /></summary>
-          <div className="reflection">
-            {rest.map(({label,text}) => (
-              <div key={label || text}>{label && <h4>{label}</h4>}<p>{text}</p></div>
-            ))}
-          </div>
-        </details>}
-        <div className="project-links">
-          {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>}
-          {project.live && <a href={project.live} target="_blank" rel="noopener noreferrer">{(project.liveLabel ?? 'Live site').replace(' ↗','')} <span aria-hidden="true">↗</span></a>}
-          {project.status === 'private' && <span>Private repository</span>}
-        </div>
-      </div>
-      {projectScreens[project.id] ? <ProjectScreens screens={projectScreens[project.id]} title={project.title}/> : (
-        <div className="project-frame">
-          <span className="frame-id" aria-hidden="true">SZ / {String(index+1).padStart(2,'0')}</span><span className="frame-scale" aria-hidden="true" /><span className="frame-reticle" aria-hidden="true" /><span className="project-watermark" aria-hidden="true">{String(index + 1).padStart(2,'0')}</span>
-          <img className="concept" alt="" src={`/project-art/${project.id}.svg`} />
-          <span className="visual-caption">PROJECT CONCEPT / {String(index + 1).padStart(2,'0')}</span>
-        </div>
-      )}
-    </article>
-  );
+  const status = project.status === 'in-progress' ? 'In progress' : project.status === 'private' ? 'Private' : project.status === 'live' ? 'Live' : 'Portfolio';
+  return <article className="dossier" aria-labelledby={`project-${project.id}`}>
+    <div className="dossier-head"><span>RECORD {String(index+1).padStart(2,'0')} / {String(projects.length).padStart(2,'0')}</span><span className="dossier-status">{status}</span></div>
+    <div className="dossier-title"><div className="project-kicker">{project.subtitle}</div><h3 id={`project-${project.id}`}>{project.title}<span aria-hidden="true">.</span></h3><div className="tags">{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div></div>
+    {projectScreens[project.id] ? <ProjectScreens key={project.id} screens={projectScreens[project.id]} title={project.title}/> : <div className="project-frame dossier-concept"><span className="frame-id" aria-hidden="true">SZ / {String(index+1).padStart(2,'0')}</span><span className="frame-scale" aria-hidden="true"/><img className="concept" src={`/project-art/${project.id}.svg`} alt=""/><span className="visual-caption">Project concept</span></div>}
+    <div className="dossier-reflections">
+      <div className="dossier-subhead"><span>PROJECT REFLECTIONS</span><span>{String(project.reflections.length).padStart(2,'0')} NOTES</span></div>
+      {project.reflections.map(({label,text},i)=><div className="dossier-reflection" key={label||text}><span className="note-index" aria-hidden="true">0{i+1}</span><div>{label&&<h4>{label}</h4>}<p>{text}</p></div></div>)}
+    </div>
+    <div className="project-links dossier-links">
+      {project.github&&<a className="btn" href={project.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>}
+      {project.live&&<a className="btn primary" href={project.live} target="_blank" rel="noopener noreferrer">{project.liveLabel??'Live site ↗'}</a>}
+      {project.status==='private'&&<span>Private repository</span>}
+    </div>
+  </article>
 }
-
-export default function Projects() {
-  const ordered = [...projects].sort((a,b) => Number(b.status === 'in-progress') - Number(a.status === 'in-progress'));
-  return (
-    <section className="sector archive" id="projects" aria-labelledby="projects-title">
-      <div className="section-bar"><div><div className="section-index">02 / WORK</div><h2 id="projects-title">Things I've built<span aria-hidden="true">.</span></h2></div><span className="tiny">Project archive · {String(projects.length).padStart(2,'0')}</span></div>
-      <div className="project-grid">{ordered.map((project,index) => <ProjectEntry key={project.id} project={project} index={index} />)}</div>
-    </section>
-  );
+export default function Projects({selectedId}:{selectedId:string}) {
+  const ordered=[...projects].sort((a,b)=>Number(b.status==='in-progress')-Number(a.status==='in-progress'));
+  const current=ordered.findIndex(p=>p.id===selectedId);
+  const index=current<0?0:current;
+  return <section id="projects" className="sector work-archive" aria-labelledby="projects-title">
+    <div className="section-bar"><div><div className="section-index">01 / WORK ARCHIVE</div><h2 id="projects-title">Project records<span aria-hidden="true">.</span></h2></div><span className="tiny">Select a record · {String(ordered.length).padStart(2,'0')} available</span></div>
+    <div className="dossier-grid">
+      <nav className="record-index" aria-label="Choose a project">
+        <div className="record-index-head"><span>RECORD INDEX</span><span>07</span></div>
+        {ordered.map((project,i)=><a className="record-link" key={project.id} href={`#project-${project.id}`} aria-current={i===index?'page':undefined}><span className="record-num">{String(i+1).padStart(2,'0')}</span><span><strong>{project.title}</strong><small>{project.status==='in-progress'?'CURRENT PROJECT':project.status==='private'?'PRIVATE PROJECT':project.status==='live'?'LIVE PROJECT':'CASE STUDY'}</small></span><span aria-hidden="true" className="record-arrow">↗</span></a>)}
+      </nav>
+      <ProjectEntry key={ordered[index].id} project={ordered[index]} index={index}/>
+    </div>
+  </section>;
 }
-
