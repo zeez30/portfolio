@@ -28,7 +28,7 @@ export default function Privacy() {
       {analyticsError && <p role="status">{analyticsError}</p>}
       <p><strong>Getting in touch.</strong> If you email me, I use the address and message you share to reply and follow up. I keep routine enquiries for up to 12 months after our conversation ends.</p>
       <p><strong>Your rights.</strong> You can ask for access to your personal information, ask for it to be corrected or deleted, and object to certain uses. You can also <a href="https://ico.org.uk/make-a-complaint/">complain to the UK Information Commissioner’s Office</a>.</p>
-      <p><strong>Credits.</strong> © {new Date().getFullYear()} Syeda Zaidi for original site and project writing. Copyright in third-party materials remains with the respective rights holders. Book titles and authors are credited on the reading shelf; project repositories have their own licence terms where stated.</p>
+      <p><strong>Credits.</strong> © {new Date().getFullYear()} Syeda Zaidi for original site and project writing. Copyright in third-party materials remains with the respective rights holders. Book titles and authors are credited on the reading shelf; project repositories have their own licence terms where stated. The Oxanium display font is distributed under the <a href="/fonts/Oxanium-OFL.txt">SIL Open Font License 1.1</a>.</p>
     </details>
   );
 }

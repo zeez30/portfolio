@@ -12,7 +12,7 @@ export default function Hero() {
           <div className="actions"><a className="btn primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a><a className="btn" href="#contact">Get in touch <span aria-hidden="true">↗</span></a></div>
           <div className="hero-index" aria-label="Portfolio sections"><a href="#projects"><span>01 / ARCHIVE</span><strong>07</strong><span>Projects ↗</span></a><a href="#skills"><span>02 / METHOD</span><strong>03</strong><span>Disciplines ↗</span></a><a href="#reading-notes"><span>03 / NOTES</span><strong>05</strong><span>Book ratings ↗</span></a></div>
         </div>
-        <div className="visual atlas-visual"><Rosette /><p className="atlas-caption"><span aria-hidden="true">◆</span> Select a highlighted node to explore a project.</p></div>
+        <div className="visual atlas-visual"><Rosette /><p className="atlas-caption"><span aria-hidden="true">◆</span> Select a highlighted node to explore a project.</p><div className="atlas-mobile-links" aria-label="Featured project links"><a href="#project-clearpath">Design ↗</a><a href="#project-image-analysis">Research ↗</a><a href="#project-maths-practice">Build ↗</a></div></div>
       </div>
       <div className="metadata"><div><span>Discipline</span>Software Engineering</div><div><span>Focus</span>Front-end · UI/UX</div><div><span>Graduation</span>2027</div></div>
     </section>
