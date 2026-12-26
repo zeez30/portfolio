@@ -7,6 +7,15 @@ const projectScreens: Record<string, AppScreenshot[]> = {
     {src:'/project-art/screens/zaidi-maths-home.webp',label:'Welcome screen',alt:'Actual Zaidi Maths welcome screen, showing the teal maths-symbol graphic and start practising button.'},
     {src:'/project-art/screens/zaidi-maths-worked.webp',label:'Worked question',alt:'Actual Zaidi Maths area question with an illustrative submitted answer of 593, a labelled diagram, worked steps and the correct answer of 592 square centimetres.'},
   ],
+  'cue': [
+    {src:'/project-art/screens/cue-overview.webp',label:'App overview',alt:'Three actual Cue Android screens from a clean demonstration: dashboard, hunger check-in and Insights.'},
+    {src:'/project-art/screens/cue-welcome.webp',label:'Welcome',alt:'Actual Cue onboarding welcome screen explaining the intuitive eating approach.'},
+    {src:'/project-art/screens/cue-dashboard.webp',label:'Dashboard',alt:'Actual Cue dashboard with a demonstration entry, affirmation, quick actions and navigation.'},
+    {src:'/project-art/screens/cue-check-in.webp',label:'Hunger check-in',alt:'Actual Cue hunger check-in screen with an illustrative hunger rating, not personal health data.'},
+    {src:'/project-art/screens/cue-meal.webp',label:'Meal log',alt:'Actual Cue meal logging screen containing a fictional blueberry pancakes example.'},
+    {src:'/project-art/screens/cue-journal.webp',label:'Body journal',alt:'Actual Cue body journal screen with blank fields and built-in example prompts.'},
+    {src:'/project-art/screens/cue-insights.webp',label:'Insights',alt:'Actual Cue Insights charts generated from fictional demo check-in and meal data.'},
+  ],
   'sudoku': [
     {src:'/project-art/screens/sudoku-game.webp',label:'Puzzle gameplay',alt:'Actual Sudoku puzzle interface with the amber logic grid, Easy mode untimed, game setup, number pad and pencil marks in the selected cell.'},
   ],
